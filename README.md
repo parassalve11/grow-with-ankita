@@ -14,4 +14,4 @@ Next.js site with a small admin panel. Data is in a local SQLite file, so there 
 - Reviews sent from the website wait in `/admin` until approved. `npm run dev` shows marked samples until the first one.
 - Market news: `src/lib/market.js` reads Investing.com headlines and the Forex Factory calendar; live prices are a TradingView widget. Check their terms before commercial use.
 
-Hosting: use a Node server with a permanent disk (a VPS, for example). Static or serverless hosting would lose `data/site.db`. Back up the `data` folder. Put the site behind a proxy that sets `X-Forwarded-For`, which the request limits use.
+Hosting: use a Node server with a permanent disk (a VPS, for example). Static or serverless hosting would lose `data/site.db`. On Vercel the site opens as a preview only: the forms point to Telegram and the admin panel is off. Back up the `data` folder. Put the site behind a proxy that sets `X-Forwarded-For`, which the request limits use.

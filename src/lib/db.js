@@ -4,9 +4,16 @@ import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { CHAPTERS, LINKS, LIVE_POSTER, VIP_MIN_DEPOSIT } from "@/data/site";
 
+// Vercel has no permanent disk. The site still opens there with its starting content, but nothing new can be kept,
+// so the forms and the admin panel check this first and never pretend that something was saved.
+export const canSave = () => !process.env.VERCEL;
+
 function open() {
-  const file = resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DB_FILE || "./data/site.db");
-  mkdirSync(dirname(file), { recursive: true });
+  let file = ":memory:";
+  if (canSave()) {
+    file = resolve(/* turbopackIgnore: true */ process.cwd(), process.env.DB_FILE || "./data/site.db");
+    mkdirSync(dirname(file), { recursive: true });
+  }
   const db = new DatabaseSync(file);
   db.exec(`
     PRAGMA busy_timeout = 5000;

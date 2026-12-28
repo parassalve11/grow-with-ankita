@@ -1,6 +1,6 @@
 "use server";
 import { randomBytes } from "node:crypto";
-import { get, run } from "@/lib/db";
+import { canSave, get, run } from "@/lib/db";
 import { allow, clientIp } from "@/lib/rateLimit";
 
 export async function requestVip(_prev, form) {
@@ -13,6 +13,8 @@ export async function requestVip(_prev, form) {
   if (!/^\d{4,12}$/.test(mt5)) return { values, field: "mt5", error: "Enter only the numbers of your MT5 ID. You can find it in your ByteFX account." };
   if (!/^[A-Za-z]\w{4,31}$/.test(telegram)) return { values, field: "telegram", error: "Enter your Telegram username, for example @rahul_123. You can set one in Telegram settings." };
   if (!allow(`vip:${await clientIp()}`, 6, 60) || !allow("vip:all", 200, 60)) return { values, error: "Too many requests. Try again in one hour." };
+
+  if (!canSave()) return { values, error: "VIP requests are not open on the website yet. Please send your MT5 ID to Ankita on Telegram." };
 
   const token = randomBytes(24).toString("hex");
   // A rejected ID can be sent again, for example after the deposit is done.
@@ -41,6 +43,7 @@ export async function sendReview(_prev, form) {
   if (!values.name) return { values, error: "Enter your name." };
   if (values.text.length < 10) return { values, error: "Write a little more about your experience." };
   if (!allow(`review:${await clientIp()}`, 3, 60) || !allow("review:all", 60, 60)) return { values, error: "Too many reviews were sent. Try again in one hour." };
+  if (!canSave()) return { values, error: "Reviews are not open on the website yet. Please send yours to Ankita on Telegram." };
   run("INSERT INTO testimonials (position, name, place, text, rating, approved) VALUES (100, ?, ?, ?, ?, 0)", values.name, values.place, values.text, rating);
   return { sent: true };
 }

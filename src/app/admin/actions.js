@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { endSession, passwordOk, requireAdmin, startSession } from "@/lib/auth";
-import { run } from "@/lib/db";
+import { canSave, run } from "@/lib/db";
 import { allow, clientIp } from "@/lib/rateLimit";
 import { youtubeId } from "@/lib/youtube";
 import { CHAPTERS } from "@/data/site";
@@ -17,6 +17,7 @@ const done = (ok) => {
 };
 
 export async function login(_prev, form) {
+  if (!canSave()) return { error: "The admin panel is off on Vercel, because changes cannot be saved there." };
   if (!allow(`login:${await clientIp()}`, 8, 15)) return { error: "Too many tries. Wait 15 minutes." };
   if (!passwordOk(form.get("password") || "")) return { error: "Wrong password." };
   await startSession();
