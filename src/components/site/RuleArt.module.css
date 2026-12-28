@@ -1,0 +1,31 @@
+.art { width: 100%; height: 100%; }
+.art text { font-size: 13px; font-weight: 600; }
+.line { fill: none; stroke: #000; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+
+/* Every drawing builds up, holds, then starts again. */
+.show, .pop, .draw, .slow, .up, .down, .write, .live, .timer, .after, .lift, .shackle { animation: show 7s ease-out infinite backwards; transform-box: fill-box; transform-origin: center; }
+.pop { animation-name: pop; }
+.draw { animation-name: draw; }
+.slow { animation-name: slow; animation-timing-function: linear; }
+.up { animation-name: tall; transform-origin: bottom; }
+.down { animation-name: tall; transform-origin: top; }
+.write { animation-name: write; animation-timing-function: linear; }
+.live { animation-name: live; animation-timing-function: ease-in-out; transform-origin: bottom; }
+.timer { animation-name: timer; animation-timing-function: linear; transform-origin: left; }
+.after { animation-name: after; }
+.lift { animation-name: lift; transform: translateY(-58px); }
+.shackle { animation-name: shackle; animation-delay: 1.8s; }
+
+@keyframes show { 0% { opacity: 0; } 7%, 60% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.3); } 5% { opacity: 1; transform: scale(1.15); } 8%, 60% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; } }
+@keyframes draw { 0% { stroke-dashoffset: 1; opacity: 1; } 24%, 58% { stroke-dashoffset: 0; opacity: 1; } 64%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes slow { 0% { stroke-dashoffset: 1; opacity: 1; } 45%, 64% { stroke-dashoffset: 0; opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes tall { 0% { opacity: 1; transform: scaleY(0); } 9%, 58% { opacity: 1; transform: none; } 64%, 100% { opacity: 0; } }
+@keyframes write { 0% { clip-path: inset(0 100% 0 0); opacity: 1; } 10%, 60% { clip-path: inset(0); opacity: 1; } 66%, 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes live { 0% { transform: scaleY(.25); } 12% { transform: scaleY(.9); } 24% { transform: scaleY(.45); } 36% { transform: scaleY(1.15); } 46% { transform: scaleY(.8); } 55%, 100% { transform: none; } }
+@keyframes timer { 0% { transform: scaleX(0); } 55%, 100% { transform: none; } }
+@keyframes after { 0%, 55% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.12); } 64%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes lift { 0%, 6% { transform: none; } 18%, 70% { transform: translateY(-58px); } 82%, 100% { transform: none; } }
+@keyframes shackle { 0%, 8% { transform: translateY(-14px); } 14%, 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } }
