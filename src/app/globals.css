@@ -98,7 +98,6 @@
   .welcome small { color: var(--soft); font-size: 14px; }
   .welcome-x { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #fff; cursor: pointer; }
   .welcome-x svg { width: 24px; stroke: #000; stroke-width: 3; stroke-linecap: round; }
-  .gold-bars { position: absolute; left: 74%; top: -.34em; width: .95em; max-width: none; overflow: visible; }
   .why p, .live p, .faq p, .vip-form p, .welcome p { color: var(--soft); }
 
   .review-input { width: 100%; padding: 11px 15px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 400; }

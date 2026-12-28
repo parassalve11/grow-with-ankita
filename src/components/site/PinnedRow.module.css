@@ -1,0 +1,53 @@
+/* Cards that follow the page scroll. --n is the number of cards. */
+
+.pin { --card: min(320px, 82vw); --gutter: max(16px, calc((100vw - 1152px) / 2 + 16px)); }
+.stick { padding-block: 64px; }
+
+/* Held on screen while the page scroll moves the cards. The extra height equals the sideways distance. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (scripting: enabled) {
+  .pin { height: max(100svh, calc(100svh + var(--n) * var(--card) + (var(--n) - 1) * 16px + 2 * var(--gutter) - 100vw)); }
+  .stick { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding-block: 0; }
+  .stick .track { overflow-x: hidden; scroll-snap-type: none; touch-action: pan-y; }
+}
+@media (max-width: 860px) { .stick { padding-bottom: 76px !important; } }
+
+.track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 6px var(--gutter) 22px;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.track[data-dragging], .track[data-dragging] * { cursor: grabbing; }
+.track[data-dragging] { scroll-snap-type: none; }
+.track::-webkit-scrollbar { display: none; }
+
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--card);
+  padding: 14px 14px 22px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 18px 36px -28px rgb(0 0 0 / 45%);
+  scroll-snap-align: start;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms;
+}
+.card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--color-brand-200), 0 24px 44px -26px rgb(0 0 0 / 50%); }
+
+.nav { display: inline-grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: var(--color-brand-800); color: #fff; transition: background 200ms, opacity 200ms; }
+.nav:hover:not(:disabled) { background: var(--color-brand-900); }
+.nav:disabled { opacity: 0.3; cursor: default; }
+
+.dot { width: 8px; height: 8px; border-radius: 99px; background: rgb(0 0 0 / 20%); transition: width 300ms, background 300ms; }
+.dot[aria-current="true"] { width: 24px; background: var(--color-brand-700); }
+
+/* Short screens keep the title and the cards only. */
+@media (max-height: 700px) { .extra { display: none; } }
+@media (max-width: 640px) and (max-height: 800px) { .extra { display: none; } }

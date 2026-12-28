@@ -23,22 +23,6 @@ export function Mark({ children }) {
   return <span className="mark"><Brush />{children}</span>;
 }
 
-export function GoldBars() {
-  const bar = (x, y) => (
-    <g transform={`translate(${x} ${y})`} key={`${x}-${y}`}>
-      <path d="M12 0h48l10 22H0z" fill="#FFD94A" />
-      <path d="M60 0l14-8 12 21-16 9z" fill="#C98A00" />
-      <path d="M12 0l14-8h48L60 0z" fill="#FFF0A6" />
-      <path d="M20 6h32l4 10H15z" fill="#EDB313" />
-    </g>
-  );
-  return (
-    <svg className="gold-bars" viewBox="0 0 176 76" aria-hidden="true">
-      {[[2, 48], [84, 48], [43, 18]].map(([x, y]) => bar(x, y))}
-    </svg>
-  );
-}
-
 // [open, close] pairs; each candle starts where the last one ended.
 const MOVES = [8, -5, 11, 7, -9, -6, 10, 13, -4, 9, -12, -5, 7, 12, 10, -6, 9, -10, 14, 8, -7, -9, 6, 13, 11, -5, 8, -11, 9, 12, -4, 10, -8, 13, 7, -6, 11, 9];
 

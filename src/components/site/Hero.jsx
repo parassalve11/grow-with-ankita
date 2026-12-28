@@ -1,6 +1,6 @@
 import { ArrowUpRight, Check, Radio } from "lucide-react";
 import { SUBSCRIBERS } from "@/data/site";
-import { GoldBars, Mark } from "../Art";
+import { Mark } from "../Art";
 import { YoutubeIcon } from "./BrandIcons";
 import styles from "./Hero.module.css";
 
@@ -12,7 +12,7 @@ export default function Hero({ links }) {
       <div className={styles.split}>
         <div className={styles.intro}>
           <h1 id="hero-heading" className={styles.heading}>
-            Trade <Mark>gold<GoldBars /></Mark> <span className={styles.last}>with a plan.</span>
+            Trade <Mark>gold<img src="/images/hero-gold-bars.webp" alt="" aria-hidden="true" width="384" height="256" className={styles.goldBars} /></Mark> <span className={styles.last}>with a plan.</span>
           </h1>
           <p className={styles.tagline} lang="mr">आधी शिका, मग ट्रेड करा.</p>
           <p className={styles.description}>Real charts, clear steps, and live sessions with Ankita. Build your skills, in simple Marathi.</p>

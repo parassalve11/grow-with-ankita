@@ -5,6 +5,8 @@ import Video from "../Video";
 import VipForm from "../VipForm";
 import ChapterTag from "./ChapterTag";
 import Marquee from "./Marquee";
+import PinnedRow from "./PinnedRow";
+import row from "./PinnedRow.module.css";
 import Social from "./Social";
 import { Reveal, SectionHeading } from "./Reveal";
 import Thumb from "./Thumb";
@@ -42,30 +44,26 @@ export function StartLinks({ links }) {
 export function Courses({ chapters }) {
   if (!chapters.length) return null;
   return (
-    <Section id="courses" wide>
-      <Inner><SectionHeading eyebrow="Explore the courses" title="Choose your path, from basic to" highlight="advance" sub="Start with the free chapter, then move up one chapter at a time." /></Inner>
-      <Reveal className="mt-8">
-        <Marquee speed={chapters.length * 7} className="py-3">
-          {chapters.map((c, i) => (
-            <article key={c.id} className={`${card} w-[300px] sm:w-[340px]`}>
-              <a href={`/courses/${c.id}`} tabIndex={-1} aria-hidden="true"><Thumb video={c.video} art={c.art} title={c.title} /></a>
-              <div className="flex flex-1 flex-col px-1 pt-4 pb-1">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg">{c.title}</h3>
-                  <ChapterTag free={c.free} number={i + 1} />
-                </div>
-                <p className="mt-2 text-base leading-relaxed text-muted">{c.text}</p>
-                <div className="mt-auto flex items-center justify-between pt-5">
-                  <span className="flex items-center gap-1.5 text-sm"><Globe className="h-4 w-4" /> Marathi</span>
-                  <a href={`/courses/${c.id}`} aria-label={`View details: ${c.title}`} className="rounded-full bg-black px-5 py-2 text-sm font-semibold text-white hover:bg-sun-500 hover:text-black">View details</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </Marquee>
-      </Reveal>
-      <div className="mt-8 text-center"><a href="/courses" className="btn">View all courses <ArrowRight className="ml-2 h-5 w-5" /></a></div>
-    </Section>
+    <PinnedRow id="courses" titleId="courses-title" eyebrow="Explore the courses" title={<>Choose your path, from basic to <Mark>advance</Mark></>}
+      sub="Start with the free chapter, then move up one chapter at a time." label="Course chapters" count={chapters.length}
+      action={<a href="/courses" className="btn">View all<span className="sm:hidden">&nbsp;courses</span></a>}>
+      {chapters.map((c, i) => (
+        <article key={c.id} className={row.card} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${chapters.length}`}>
+          <a href={`/courses/${c.id}`} tabIndex={-1} aria-hidden="true"><Thumb video={c.video} art={c.art} title={c.title} /></a>
+          <div className="flex flex-1 flex-col px-1.5 pt-4">
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="text-xl leading-snug font-extrabold tracking-tight">{c.title}</h3>
+              <ChapterTag free={c.free} number={i + 1} />
+            </div>
+            <p className="mt-1.5 line-clamp-3 text-base leading-relaxed text-muted">{c.text}</p>
+            <div className="mt-auto flex items-center justify-between pt-4">
+              <span className="flex items-center gap-1.5 text-sm"><Globe className="h-4 w-4" aria-hidden="true" /> Marathi</span>
+              <a href={`/courses/${c.id}`} aria-label={`View details: ${c.title}`} className="rounded-full bg-black px-5 py-2 text-sm font-semibold text-white hover:bg-sun-500 hover:text-black">View details</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </PinnedRow>
   );
 }
 
