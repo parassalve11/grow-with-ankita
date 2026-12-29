@@ -12,9 +12,8 @@ export default function Home() {
   const chapters = getChapters();
   return (
     <>
-      <Hero links={s} />
+      <Hero links={s}><StartLinks links={s} /></Hero>
       <Courses chapters={chapters} />
-      <StartLinks links={s} />
       <Why />
       <TraderStory />
       <Mentor />

@@ -27,17 +27,15 @@ export function StartLinks({ links }) {
     ["youtube", "YouTube channel", "Live sessions and lessons", links.youtube],
   ];
   return (
-    <section aria-label="Main links" className="py-8">
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-3">
-        {items.map(([logo, name, note, href, main]) => (
-          <a key={name} href={href} {...ext} className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors hover:border-black hover:bg-sun-500 ${main ? "border-sun-500 bg-sun-500" : "border-line"}`}>
-            {logo === "bytefx" ? <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white"><img src="/images/platforms/bytefx.png" alt="" width="40" height="40" className="h-10 w-10 object-contain" /></span> : <Social name={logo} />}
-            <span><strong className="block text-lg leading-snug font-extrabold">{name}</strong><span className="text-base">{note}</span></span>
-            <ArrowRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
-          </a>
-        ))}
-      </div>
-    </section>
+    <nav aria-label="Main links" className="mx-auto grid max-w-6xl gap-3 px-4 pb-10 min-[861px]:grid-cols-3 min-[861px]:gap-4 min-[861px]:pb-7">
+      {items.map(([logo, name, note, href, main]) => (
+        <a key={name} href={href} {...ext} className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors hover:border-black hover:bg-sun-500 ${main ? "border-sun-500 bg-sun-500" : "border-line"}`}>
+          {logo === "bytefx" ? <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white"><img src="/images/platforms/bytefx.png" alt="" width="40" height="40" className="h-10 w-10 object-contain" /></span> : <Social name={logo} />}
+          <span><strong className="block text-lg leading-snug font-extrabold">{name}</strong><span className="text-base">{note}</span></span>
+          <ArrowRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
   );
 }
 

@@ -2,7 +2,7 @@ import "server-only";
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { CHAPTERS, LINKS, LIVE_POSTER, VIP_MIN_DEPOSIT } from "@/data/site";
+import { CHAPTERS, LINKS, LIVE_POSTER, SAMPLE_REVIEWS, VIP_MIN_DEPOSIT } from "@/data/site";
 
 // Vercel has no permanent disk. The site still opens there with its starting content, but nothing new can be kept,
 // so the forms and the admin panel check this first and never pretend that something was saved.
@@ -56,6 +56,14 @@ function seed(db) {
       db.exec("ALTER TABLE testimonials ADD COLUMN rating INTEGER NOT NULL DEFAULT 0");
       db.exec("ALTER TABLE testimonials ADD COLUMN approved INTEGER NOT NULL DEFAULT 1");
     }
+    // Added later: labelled sample reviews. Runs once, and never on top of real reviews.
+    if (!db.prepare("SELECT 1 FROM settings WHERE key = 'sampleReviews'").get()) {
+      if (!db.prepare("SELECT 1 FROM testimonials").get()) {
+        const review = db.prepare("INSERT INTO testimonials (position, name, place, text, rating) VALUES (?, ?, ?, ?, 5)");
+        SAMPLE_REVIEWS.forEach((text, i) => review.run(200 + i, `Sample student ${i + 1}`, "City", text));
+      }
+      db.exec("INSERT INTO settings (key, value) VALUES ('sampleReviews', '1')");
+    }
     db.exec("COMMIT");
   } catch (err) {
     db.exec("ROLLBACK");
@@ -63,7 +71,7 @@ function seed(db) {
   }
 }
 
-export const db = () => (globalThis.__siteDb3 ??= open());
+export const db = () => (globalThis.__siteDb4 ??= open());
 
 // Rows are copied to plain objects so they can be passed to client components.
 export const all = (sql, ...args) => db().prepare(sql).all(...args).map((r) => ({ ...r }));

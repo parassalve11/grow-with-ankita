@@ -1,6 +1,6 @@
-/* Fills one screen below the header (--header-h comes from Navbar). */
+/* The photo, words and the row of links fill one screen below the header (--header-h comes from Navbar). */
 .hero {
-  --stage-h: clamp(500px, calc(100svh - var(--header-h, 108px)), 760px);
+  --stage-h: clamp(440px, calc(100svh - var(--header-h, 108px) - 118px), 700px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -61,4 +61,13 @@
 @media (max-width: 500px) {
   .actions > a { width: 100%; }
 }
-@media (min-width: 861px) and (max-height: 760px) { .intro { padding-block: 12px; } .tagline { margin-top: 6px; font-size: 24px; } .description { margin-top: 8px; font-size: 17px; } }
+/* Low screens: keep room above the heading for the gold bars. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .intro { padding-block: 56px 8px; }
+  .tagline { margin-top: 6px; font-size: 24px; }
+  .description { margin-top: 8px; font-size: 17px; }
+  .actions { margin-top: 18px; }
+  .principles { margin-top: 14px; }
+  .stage { margin-block: 32px 20px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) { .intro { padding-top: 68px; } }

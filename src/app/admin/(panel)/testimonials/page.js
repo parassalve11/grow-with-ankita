@@ -25,7 +25,7 @@ export default async function TestimonialsAdmin() {
   return (
     <>
       <h1>Testimonials</h1>
-      <p className="help">Reviews sent from the website wait here first. Show only real ones, and avoid reviews that promise profit.</p>
+      <p className="help">Reviews sent from the website wait here first. Cards named “Sample student” are placeholders: change them to real reviews or delete them. Show only real ones, and avoid reviews that promise profit.</p>
       {items.map((t) => <TestimonialForm key={`${t.id}-${t.approved}`} item={t} />)}
       <h2>Add a message</h2>
       <TestimonialForm key={`new-${items.at(-1)?.id}-${items.length}`} next={(items.at(-1)?.position ?? 0) + 1} />

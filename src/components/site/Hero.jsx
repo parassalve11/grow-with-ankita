@@ -4,7 +4,7 @@ import styles from "./Hero.module.css";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-export default function Hero({ links }) {
+export default function Hero({ links, children }) {
   return (
     <section id="top" aria-labelledby="hero-heading" className={styles.hero}>
       <div className={styles.split}>
@@ -31,6 +31,7 @@ export default function Hero({ links }) {
           </div>
         </div>
       </div>
+      {children}
     </section>
   );
 }

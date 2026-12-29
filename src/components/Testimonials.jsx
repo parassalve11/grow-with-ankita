@@ -3,10 +3,6 @@ import Marquee from "./site/Marquee";
 import { Reveal, SectionHeading } from "./site/Reveal";
 import ReviewButton from "./site/ReviewButton";
 
-// Seen only with `npm run dev`, so the design can be checked before real reviews arrive.
-const SAMPLES = ["Sample only. Real student reviews will show here.", "Sample only. Students write a review with the button, and you approve it in Admin.", "Sample only. A longer review also fits here, in English, Hindi or मराठी.", "Sample only. You can also add a review yourself in Admin, under Testimonials."]
-  .map((text, i) => ({ id: `s${i}`, name: `Sample ${i + 1}`, place: "City", rating: 5, text }));
-
 const COLOURS = ["bg-violet-600 text-white", "bg-sun-500 text-black", "bg-emerald-700 text-white", "bg-sky-700 text-white", "bg-orange-700 text-white"];
 
 function Card({ t }) {
@@ -24,7 +20,7 @@ function Card({ t }) {
 }
 
 export default function Testimonials({ items }) {
-  const list = (items.length || process.env.NODE_ENV === "production" ? items : SAMPLES).map((t, i) => ({ ...t, colour: i % COLOURS.length }));
+  const list = items.map((t, i) => ({ ...t, colour: i % COLOURS.length }));
   const rows = list.length < 4 ? [list] : [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2)];
   return (
     <section className="scroll-mt-20 py-16 sm:py-18" id="students">

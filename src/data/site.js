@@ -56,6 +56,17 @@ export const WHY = [
 
 export const SUBSCRIBERS = "2.2K+"; // checked on 28 Dec 2026, update by hand
 
+// Placeholders that fill the reviews section until real ones arrive. They go into the database once;
+// after that, change or delete them in /admin under Testimonials.
+export const SAMPLE_REVIEWS = [
+  "Sample review. A student can say which lesson helped them read candles better.",
+  "Sample review. A student can share how learning in Marathi made trading easier to understand.",
+  "Sample review. A student can tell what they learned in a live gold session.",
+  "Sample review. A student can explain how they plan a stop loss before every trade now.",
+  "Sample review. A student can write about the free chapter and what they learned first.",
+  "Sample review. A student can describe how Ankita answered their question on Telegram.",
+];
+
 export const TOPICS = [
   ["Candlesticks", "Support", "Resistance", "Trendlines", "Head and shoulders", "Double top", "Breakouts", "Timeframes", "Scalping", "Intraday", "Swing trading"],
   ["Gold (XAUUSD)", "Pips", "Lot size", "Leverage", "Stop loss", "Target", "Win rate", "Risk management", "TradingView", "MetaTrader 5", "Trading plan"],
