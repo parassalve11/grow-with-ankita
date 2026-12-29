@@ -1,5 +1,6 @@
 import Testimonials from "@/components/Testimonials";
 import { Suspense } from "react";
+import Broker from "@/components/site/Broker";
 import Hero from "@/components/site/Hero";
 import { Community, Courses, Faq, JoinBanner, Live, Mentor, StartLinks, Topics, Vip, Vision, Why } from "@/components/site/Home";
 import News, { NewsFrame } from "@/components/site/News";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Hero links={s}><StartLinks links={s} /></Hero>
+      <Broker bytefx={s.bytefx} />
       <Courses chapters={chapters} />
       <Why />
       <TraderStory />

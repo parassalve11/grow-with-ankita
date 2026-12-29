@@ -8,6 +8,8 @@ export const LINKS = {
   instagram: "https://www.instagram.com/ankita__nagane",
 };
 
+export const BYTEFX_LOGIN = "https://my.bytefx.com/login";
+
 // Offer in the top bar. After `ends` the bar goes back to "Live gold trading on YouTube" by itself.
 export const OFFER = {
   title: "End 2026 on a High Note!",
@@ -77,6 +79,7 @@ export const NAV = [
   { label: "Live trading", href: "/#live" },
   { label: "Why Ankita", href: "/#why" },
   { label: "Mentor", href: "/#mentor" },
+  { label: "Broker", href: "/#broker" },
   { label: "Market news", href: "/#news" },
   { label: "Community", href: "/#community" },
   { label: "Reviews", href: "/#students" },

@@ -1,0 +1,39 @@
+/* White section with ByteFX's own blue and green. No yellow here. */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); align-items: center; gap: 40px; }
+.label { display: inline-block; padding: 6px 16px; border: 1px solid var(--color-line); border-radius: 99px; font-size: 14px; font-weight: 600; }
+.title { margin-top: 18px; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.12; letter-spacing: -.04em; }
+
+.start {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 28px; padding: 12px 22px;
+  border: 2px solid #000; border-radius: 12px; background: #fff; font-weight: 600; white-space: nowrap; transition: background .15s;
+}
+.start img { width: 112px; height: auto; }
+.start svg { transition: translate .18s; }
+.start:hover { background: #f1f3f7; }
+.start:hover svg { translate: 4px 0; }
+.login { display: flex; align-items: center; gap: 5px; width: fit-content; min-height: 44px; margin-top: 8px; font-size: 16px; color: var(--color-muted); }
+.login span { color: #000; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.art { display: block; width: 100%; height: auto; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; }
+.steps li { position: relative; padding-right: 36px; }
+/* The line joins one number to the next. */
+.steps li:not(:last-child)::before { content: ""; position: absolute; top: 23px; left: 62px; right: 14px; height: 2px; background: var(--color-line); }
+.number { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #000; border-radius: 50%; font-size: 20px; font-weight: 700; }
+.steps h3 { margin-top: 18px; }
+.steps p { margin-top: 6px; color: var(--color-muted); }
+.steps a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr; gap: 36px; }
+  .steps { grid-template-columns: 1fr; margin-top: 40px; }
+  .steps li { padding: 0 0 30px 68px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li:not(:last-child)::before { top: 56px; bottom: 8px; left: 23px; right: auto; width: 2px; height: auto; }
+  .number { position: absolute; top: 0; left: 0; }
+  .steps h3 { margin-top: 0; padding-top: 9px; }
+}
+@media (max-width: 500px) { .start { width: 100%; justify-content: center; } }
+@media (max-width: 350px) { .start { gap: 8px; padding-inline: 12px; font-size: 15px; } .start img { width: 92px; } }
+@media (prefers-reduced-motion: reduce) { .start svg { transition: none; } }
