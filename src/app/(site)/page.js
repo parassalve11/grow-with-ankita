@@ -1,11 +1,8 @@
 import Testimonials from "@/components/Testimonials";
-import Welcome from "@/components/Welcome";
 import { Suspense } from "react";
-import Gift from "@/components/site/Gift";
 import Hero from "@/components/site/Hero";
-import { Community, Courses, Faq, JoinBanner, Live, Mentor, Platforms, StartLinks, Topics, Vip, Vision, Why } from "@/components/site/Home";
+import { Community, Courses, Faq, JoinBanner, Live, Mentor, StartLinks, Topics, Vip, Vision, Why } from "@/components/site/Home";
 import News, { NewsFrame } from "@/components/site/News";
-import ScratchCard from "@/components/site/ScratchCard";
 import TraderStory from "@/components/site/TraderStory";
 import { getChapters, getSettings, getTestimonials } from "@/lib/db";
 
@@ -16,8 +13,8 @@ export default function Home() {
   return (
     <>
       <Hero links={s} />
-      <StartLinks links={s} />
       <Courses chapters={chapters} />
+      <StartLinks links={s} />
       <Why />
       <TraderStory />
       <Mentor />
@@ -27,13 +24,9 @@ export default function Home() {
       <Community links={s} />
       <Topics />
       <Testimonials items={getTestimonials()} />
-      <Platforms links={s} />
       <Vip settings={s} />
-      <Gift />
-      <ScratchCard />
       <Faq minDeposit={s.minDeposit} />
       <JoinBanner links={s} />
-      <Welcome bytefx={s.bytefx} freeChapter={chapters.find((chapter) => chapter.free)} />
     </>
   );
 }

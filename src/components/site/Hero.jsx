@@ -1,7 +1,5 @@
-import { ArrowUpRight, Check, Radio } from "lucide-react";
-import { SUBSCRIBERS } from "@/data/site";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Mark } from "../Art";
-import { YoutubeIcon } from "./BrandIcons";
 import styles from "./Hero.module.css";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -30,20 +28,6 @@ export default function Hero({ links }) {
         <div className={styles.stage}>
           <div className={styles.frame}>
             <img src="/images/ankita-hero.webp" alt="Ankita Nagane, your trading mentor" width="884" height="1000" fetchPriority="high" className={styles.portrait} />
-          </div>
-          <div className={styles.badges}>
-            <a className={styles.chip} href={links.youtube} {...ext}>
-              <span className={styles.icon} style={{ background: "#f00" }}><YoutubeIcon width="20" height="20" /></span>
-              <span><strong>{SUBSCRIBERS}</strong><small>YouTube family</small></span>
-            </a>
-            <a className={`${styles.chip} ${styles.mentor}`} href="/#mentor">
-              <span><strong>Ankita Nagane</strong><small>Your trading mentor</small></span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <a className={styles.chip} href="/#live">
-              <span className={styles.icon} style={{ background: "#059669" }}><Radio size={19} aria-hidden="true" /></span>
-              <span><strong>Learn live</strong><small>Gold sessions</small></span>
-            </a>
           </div>
         </div>
       </div>

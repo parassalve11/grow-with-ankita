@@ -61,12 +61,6 @@ export const TOPICS = [
   ["Gold (XAUUSD)", "Pips", "Lot size", "Leverage", "Stop loss", "Target", "Win rate", "Risk management", "TradingView", "MetaTrader 5", "Trading plan"],
 ];
 
-export const PLATFORMS = [
-  { role: "Charting", name: "TradingView", note: "Read and draw on the chart", icon: "tradingview.png", href: "https://www.tradingview.com/" },
-  { role: "Trading app", name: "MetaTrader 5", note: "Place and manage the trade", icon: "metatrader5.png", href: "https://www.metatrader5.com/" },
-  { role: "Broker", name: "ByteFX", note: "Open with Ankita’s link", icon: "bytefx.png", href: "" }, // uses the link from /admin
-];
-
 export const NAV = [
   { label: "Courses", href: "/courses" },
   { label: "Live trading", href: "/#live" },
@@ -83,5 +77,3 @@ export const MISSION = {
   mission: "Make trading education simple for Marathi learners. Every idea is shown on a real chart, so you learn how the market behaves instead of listening to promises.",
   vision: "Students who can read the market themselves, respect their risk and follow their own plan, without waiting for someone else’s signal.",
 };
-
-export const SURPRISE = { video: "yKpFOsL-800", title: "Gold pips calculation trick" };

@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-/** Floating Telegram button. On phones and tablets it hides while the hero is on screen, so it never covers the hero badges. */
+/** Floating Telegram button. On phones and tablets it hides while the hero is on screen, so it never covers the photo. */
 export default function TelegramButton({ href, children }) {
   const path = usePathname();
   const [overHero, setOverHero] = useState(false);

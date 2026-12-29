@@ -1,5 +1,5 @@
 import { ArrowRight, CandlestickChart, Eye, Globe, Target } from "lucide-react";
-import { LIVE_PLAYLIST, MISSION, PLATFORMS, START_VIDEOS, SUBSCRIBERS, TOPICS, WHY, faqs } from "@/data/site";
+import { LIVE_PLAYLIST, MISSION, START_VIDEOS, SUBSCRIBERS, TOPICS, WHY, faqs } from "@/data/site";
 import { Mark } from "../Art";
 import Video from "../Video";
 import VipForm from "../VipForm";
@@ -27,7 +27,7 @@ export function StartLinks({ links }) {
     ["youtube", "YouTube channel", "Live sessions and lessons", links.youtube],
   ];
   return (
-    <section aria-label="Main links" className="border-t-2 border-black py-8">
+    <section aria-label="Main links" className="py-8">
       <div className="mx-auto grid max-w-6xl gap-4 px-4 md:grid-cols-3">
         {items.map(([logo, name, note, href, main]) => (
           <a key={name} href={href} {...ext} className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors hover:border-black hover:bg-sun-500 ${main ? "border-sun-500 bg-sun-500" : "border-line"}`}>
@@ -177,19 +177,6 @@ export function Topics() {
   );
 }
 
-export function Platforms({ links }) {
-  return (
-    <Section id="platforms">
-      <SectionHeading eyebrow="Platforms" title="Learn on the tools you will" highlight="really use" sub="The lessons use the same apps, so you can follow every step on your own screen." />
-      <div className="mt-10 flex flex-wrap justify-center gap-5">
-        {PLATFORMS.map((p) => (
-          <Pill key={p.name} href={p.href || links.bytefx} top={p.role} big={p.name} note={p.note}><span className={`${round} border border-line bg-white`}><img src={`/images/platforms/${p.icon}`} alt="" width="48" height="48" className="h-12 w-12 rounded-xl object-contain" loading="lazy" /></span></Pill>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 export function Vip({ settings: s }) {
   const steps = [
     ["Open your account", "Use Ankita’s ByteFX link.", watch(START_VIDEOS.open.id), "Watch how"],
@@ -228,40 +215,15 @@ export function Faq({ minDeposit }) {
   );
 }
 
-const PLANE = "M0 14L52 0L38 44L24 30L40 12L16 26z";
-
-function JoinArt() {
-  return (
-    <>
-    <svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 h-full w-full md:hidden">
-      <circle cx="30" cy="40" r="96" fill="#1b83ba" /><circle cx="340" cy="450" r="110" fill="#1b83ba" />
-      <path d="M34 150C80 170 100 130 74 108S50 84 66 70M330 330C290 350 270 390 300 412" fill="none" stroke="#8fd3f5" strokeWidth="3" strokeDasharray="4 9" strokeLinecap="round" />
-      <g fill="#fff"><path d={PLANE} transform="translate(52 22)" /><path d={PLANE} transform="translate(338 34) scale(-.9 .9)" /></g>
-      <path d="M34 480v-52M58 480v-78M302 480v-40M326 480v-70" stroke="#8fd3f5" strokeWidth="3" /><path d="M27 436h14v28H27zM51 414h14v40H51zM295 448h14v22h-14zM319 422h14v34h-14z" fill="#8fd3f5" />
-    </svg>
-    <svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className="absolute inset-0 h-full w-full max-md:hidden">
-      <circle cx="80" cy="60" r="150" fill="#1b83ba" /><circle cx="940" cy="400" r="190" fill="#1b83ba" />
-      <g fill="none" stroke="#8fd3f5" strokeWidth="3" strokeDasharray="4 10" strokeLinecap="round"><path d="M30 300C110 330 190 270 158 214S60 190 96 132" /><path d="M970 250C900 290 830 250 856 196S930 150 888 96" /></g>
-      <g fill="#fff"><path d={PLANE} transform="translate(92 74) scale(1.35)" /><path d={PLANE} transform="translate(912 50) scale(-1.35 1.35)" /></g>
-      <g><path d="M40 330h120a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16H72l-24 20v-20h-8a16 16 0 0 1-16-16v-32a16 16 0 0 1 16-16z" fill="#fff" /><path d="M48 372l24-16 20 10 28-22 26 8" fill="none" stroke="#229ed9" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></g>
-      <g><path d="M826 316h124a16 16 0 0 1 16 16v32a16 16 0 0 1-16 16h-8v20l-24-20h-92a16 16 0 0 1-16-16v-32a16 16 0 0 1 16-16z" fill="#ffd60a" /><path d="M838 340h100M838 358h64" stroke="#000" strokeWidth="7" strokeLinecap="round" /></g>
-      <g><path d="M222 440v-60M252 440v-92M282 440v-44M718 440v-50M748 440v-88M778 440v-64" stroke="#8fd3f5" strokeWidth="3" /><path d="M214 392h16v34h-16zM244 362h16v52h-16zM274 404h16v24h-16zM710 400h16v26h-16zM740 366h16v46h-16zM770 386h16v34h-16z" fill="#8fd3f5" /></g>
-    </svg>
-    </>
-  );
-}
-
 export function JoinBanner({ links }) {
   return (
     <section id="join" className="px-4 py-12">
-      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#0f6fa3] px-6 py-16 text-center text-white">
-        <JoinArt />
-        <div className="relative mx-auto max-w-xl">
-          <Social name="telegram" className="mx-auto h-24 w-24 rounded-full border-4 border-white" />
-          <h2 className="mt-6">Join the free channel</h2>
+      <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-12 gap-y-7 rounded-3xl bg-[#0f6fa3] p-7 text-white sm:p-11">
+        <div className="max-w-xl">
+          <h2>Join the free channel</h2>
           <p className="mt-3 text-lg">Get live session updates and new lessons on Telegram, together with other students.</p>
-          <a href={links.telegramChannel} {...ext} className="btn btn-main mt-8 focus-visible:outline-white">Join Telegram</a>
         </div>
+        <a href={links.telegramChannel} {...ext} className="btn btn-main max-sm:w-full focus-visible:outline-white">Join Telegram</a>
       </Reveal>
     </section>
   );
