@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <SmoothScroll />
-      <Navbar links={links} />
+      <Navbar links={links} now={Date.now()} />
       <main>{children}</main>
       <Footer links={links} chapters={getChapters()} />
       <TelegramButton href={links.telegramChat}><Social name="telegram" className="h-14 w-14 rounded-full" /></TelegramButton>

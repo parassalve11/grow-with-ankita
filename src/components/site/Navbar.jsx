@@ -1,14 +1,17 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ChevronDown, LayoutGrid, Menu, Radio, X } from "lucide-react";
-import { NAV } from "@/data/site";
+import { NAV, OFFER } from "@/data/site";
 import Logo from "./Logo";
+import OfferBar from "./OfferBar";
 import Social from "./Social";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 
-export default function Navbar({ links }) {
+export default function Navbar({ links, now }) {
+  const [offer, setOffer] = useState(now < Date.parse(OFFER.ends));
+  const endOffer = useCallback(() => setOffer(false), []);
   const [bar, setBar] = useState(true);
   const [drawer, setDrawer] = useState(false);
   const [explore, setExplore] = useState(false);
@@ -46,11 +49,11 @@ export default function Navbar({ links }) {
       <motion.header ref={header} className="sticky top-0 z-50" initial={false} animate={{ y: hidden && !explore ? "-100%" : "0%" }} transition={{ duration: 0.3 }} onFocus={() => setHidden(false)}>
         {bar && (
           <div className="relative bg-black text-white">
-            <div className="mx-auto flex min-h-10 max-w-6xl items-center justify-center gap-4 px-11 py-1 text-sm">
+            {offer ? <OfferBar offer={OFFER} now={now} chat={links.telegramChat} onEnd={endOffer} /> : <div className="mx-auto flex min-h-10 max-w-6xl items-center justify-center gap-4 px-11 py-1 text-sm">
               <Radio className="hidden h-4 w-4 text-sun-500 sm:block" aria-hidden="true" />
               <span>Live gold trading on YouTube</span>
               <a href="/#live" className="shrink-0 rounded-full bg-sun-500 px-3 py-0.5 font-semibold text-black hover:bg-white">Watch</a>
-            </div>
+            </div>}
             <button onClick={() => setBar(false)} aria-label="Close announcement" className="absolute top-1/2 right-2 grid h-9 w-9 -translate-y-1/2 place-items-center focus-visible:outline-white"><X className="h-4 w-4" /></button>
           </div>
         )}

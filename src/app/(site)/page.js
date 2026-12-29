@@ -12,11 +12,12 @@ import { getChapters, getSettings, getTestimonials } from "@/lib/db";
 // Same order as the FX Wolf page, plus the links, live, news, VIP and questions sections.
 export default function Home() {
   const s = getSettings();
+  const chapters = getChapters();
   return (
     <>
       <Hero links={s} />
       <StartLinks links={s} />
-      <Courses chapters={getChapters()} />
+      <Courses chapters={chapters} />
       <Why />
       <TraderStory />
       <Mentor />
@@ -32,7 +33,7 @@ export default function Home() {
       <ScratchCard />
       <Faq minDeposit={s.minDeposit} />
       <JoinBanner links={s} />
-      <Welcome bytefx={s.bytefx} />
+      <Welcome bytefx={s.bytefx} freeChapter={chapters.find((chapter) => chapter.free)} />
     </>
   );
 }

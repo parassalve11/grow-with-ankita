@@ -86,19 +86,7 @@
   .faq details p { padding: 0 40px 20px 0; }
   .btn .icon { width: 22px; height: 22px; margin-right: 10px; }
   .mobile-cta { display: none; }
-  .welcome { margin: auto; width: min(760px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 20px; overflow: auto; }
-  .welcome::backdrop { background: rgb(0 0 0 / .6); }
-  .welcome-in { position: relative; display: grid; grid-template-columns: .8fr 1fr; }
-  .welcome-photo { position: relative; isolation: isolate; display: flex; align-items: end; justify-content: center; height: 440px; padding-top: 24px; overflow: hidden; }
-  .welcome-photo img { height: 100%; width: auto; max-width: none; }
-  .welcome-photo .brush { width: 88%; height: 56%; left: 8%; bottom: 8%; transform: rotate(-4deg); }
-  .welcome-copy { display: grid; gap: 16px; align-content: center; justify-items: start; padding: 40px 36px 36px 12px; }
-  .welcome h2 { font-size: clamp(30px, 4.4vw, 40px); }
-  .welcome button.text-link { padding: 0 0 6px; border: 0; background: none; cursor: pointer; }
-  .welcome small { color: var(--soft); font-size: 14px; }
-  .welcome-x { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #fff; cursor: pointer; }
-  .welcome-x svg { width: 24px; stroke: #000; stroke-width: 3; stroke-linecap: round; }
-  .why p, .live p, .faq p, .vip-form p, .welcome p { color: var(--soft); }
+  .why p, .live p, .faq p, .vip-form p { color: var(--soft); }
 
   .review-input { width: 100%; padding: 11px 15px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 400; }
   .mask-sides { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
@@ -114,11 +102,6 @@
 
   @media (max-width: 860px) {
     .candle-run { display: none; }
-    .welcome-in { grid-template-columns: 1fr; }
-    .welcome-photo { height: 230px; }
-    .welcome-photo img { height: auto; width: 200px; align-self: start; }
-    .welcome-copy { padding: 22px 22px 24px; }
-    .welcome-copy .btn { width: 100%; }
     .why li { padding: 26px 16px 26px 0; }
     .why h3 { font-size: 19px; }
     .vip-form { padding: 22px; }

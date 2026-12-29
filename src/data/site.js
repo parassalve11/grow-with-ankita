@@ -8,6 +8,14 @@ export const LINKS = {
   instagram: "https://www.instagram.com/ankita__nagane",
 };
 
+// Offer in the top bar. After `ends` the bar goes back to "Live gold trading on YouTube" by itself.
+export const OFFER = {
+  title: "End 2026 on a High Note!",
+  coupon: "WINTERARC",
+  ends: "2027-01-01T00:00:00+05:30",
+  endsText: "31 December 2026 at midnight, India time",
+};
+
 // YouTube's automatic "live streams" playlist for the channel (UC... becomes UULV...): always newest first.
 export const LIVE_PLAYLIST = "UULVZQf4qMe2xWAuc2ldu6J6Zg";
 export const LIVE_POSTER = "e0CXlnDzzHk";
