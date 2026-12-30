@@ -1,4 +1,4 @@
-import { ArrowRight, CandlestickChart, Eye, Globe, Target } from "lucide-react";
+import { CandlestickChart, Eye, Globe, Target } from "lucide-react";
 import { LIVE_PLAYLIST, MISSION, START_VIDEOS, SUBSCRIBERS, TOPICS, WHY, faqs } from "@/data/site";
 import { Mark } from "../Art";
 import Video from "../Video";
@@ -19,25 +19,6 @@ function Section({ id, children, wide }) {
   return <section id={id} className="scroll-mt-20 py-16 sm:py-18">{wide ? children : <div className="mx-auto max-w-6xl px-4">{children}</div>}</section>;
 }
 const Inner = ({ children }) => <div className="mx-auto max-w-6xl px-4">{children}</div>;
-
-export function StartLinks({ links }) {
-  const items = [
-    ["bytefx", "ByteFX account", "Start here with Ankita’s link", links.bytefx, true],
-    ["telegram", "Telegram channel", "Free to join", links.telegramChannel],
-    ["youtube", "YouTube channel", "Live sessions and lessons", links.youtube],
-  ];
-  return (
-    <nav aria-label="Main links" className="mx-auto grid max-w-6xl gap-3 px-4 pb-10 min-[861px]:grid-cols-3 min-[861px]:gap-4 min-[861px]:pb-7">
-      {items.map(([logo, name, note, href, main]) => (
-        <a key={name} href={href} {...ext} className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors hover:border-black hover:bg-sun-500 ${main ? "border-sun-500 bg-sun-500" : "border-line"}`}>
-          {logo === "bytefx" ? <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-white"><img src="/images/platforms/bytefx.png" alt="" width="40" height="40" className="h-10 w-10 object-contain" /></span> : <Social name={logo} />}
-          <span><strong className="block text-lg leading-snug font-extrabold">{name}</strong><span className="text-base">{note}</span></span>
-          <ArrowRight className="ml-auto h-5 w-5 shrink-0" aria-hidden="true" />
-        </a>
-      ))}
-    </nav>
-  );
-}
 
 export function Courses({ chapters }) {
   if (!chapters.length) return null;

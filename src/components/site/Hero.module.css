@@ -1,73 +1,118 @@
-/* The photo, words and the row of links fill one screen below the header (--header-h comes from Navbar). */
-.hero {
-  --stage-h: clamp(440px, calc(100svh - var(--header-h, 108px) - 118px), 700px);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  scroll-margin-top: var(--header-h, 108px);
-}
-.split {
+/* Fills one screen below the header (--header-h comes from Navbar). */
+.hero { position: relative; overflow: hidden; padding-block: 24px 28px; scroll-margin-top: var(--header-h, 108px); }
+.grid {
+  --box-h: clamp(410px, calc(100svh - var(--header-h, 108px) - 226px), 580px);
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 40px;
+  grid-template: "panel stage" auto "links links" auto / minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
   width: min(1152px, 100%);
-  min-height: var(--stage-h);
   margin-inline: auto;
   padding-inline: 16px;
 }
-.intro { position: relative; z-index: 3; padding-block: 32px; }
-.heading { font-size: clamp(56px, min(6.7vw, 9.6vh), 92px); font-weight: 800; line-height: 1.12; letter-spacing: -.05em; }
-.last { display: block; }
-.heading { white-space: nowrap; }
+
+/* ByteFX */
+.panel {
+  grid-area: panel; position: relative; isolation: isolate; align-self: end;
+  display: grid; grid-template: "brand brand" auto "title title" auto "features screens" auto "actions actions" auto "note note" auto / auto minmax(0, 1fr);
+  align-content: center; column-gap: 20px; min-height: var(--box-h); padding: 26px 22px 26px 36px; border: 4px solid var(--color-sun-500); border-radius: 32px; background: #fff;
+}
+.brand { grid-area: brand; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.brand img { width: 224px; height: auto; }
+.brand span { font-size: 17px; font-weight: 600; }
+.title { grid-area: title; margin-top: 16px; font-size: clamp(40px, min(4.4vw, 7.4vh), 60px); font-weight: 800; line-height: 1.16; letter-spacing: -.045em; }
+.features { grid-area: features; display: grid; align-content: center; gap: 10px; margin-top: 18px; white-space: nowrap; font-size: 18px; font-weight: 600; }
+.features li { display: flex; align-items: center; gap: 10px; }
+.features svg { flex: none; padding: 3px; border-radius: 50%; background: var(--color-sun-500); }
+.screens { grid-area: screens; align-self: center; width: 100%; height: auto; margin-top: 18px; }
+.actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 24px; }
+.open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 12px 28px;
+  border-radius: 12px; background: var(--color-sun-500); color: #000; font-size: 19px; font-weight: 700; transition: background .15s;
+}
+.open svg, .arrow { transition: translate .18s; }
+.open:hover { background: #000; color: var(--color-sun-500); }
+.open:hover svg, .links a:hover .arrow { translate: 5px 0; }
+.how { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.note { grid-area: note; margin-top: 14px; font-size: 14px; color: var(--color-muted); }
+
+/* Yellow box, as tall as the ByteFX box. The photo is a little taller, so only the head comes out of the top. */
+.stage { grid-area: stage; position: relative; isolation: isolate; overflow: hidden; align-self: end; display: flex; align-items: flex-end; justify-content: center; height: calc(var(--box-h) + 28px); border-radius: 0 0 32px 32px; }
+.stage::before { content: ""; position: absolute; z-index: -1; inset: 84px 0 0; border-radius: 32px; background: var(--color-sun-500); }
+.portrait { display: block; width: auto; max-width: none; height: 100%; }
+
+/* Telegram and YouTube */
+.links { grid-area: links; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.links a { display: flex; align-items: center; gap: 20px; padding: 18px 24px; border-radius: 24px; color: #fff; }
+.links strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.icon { display: grid; flex: none; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: #fff; }
+.icon svg { width: 34px; height: 34px; }
+.small { font-size: 16px; font-weight: 600; }
+.more { display: block; font-size: 16px; line-height: 1.4; }
+.arrow { flex: none; margin-left: auto; }
+
+/* "Trade gold with a plan." */
+.plan { position: relative; isolation: isolate; overflow: hidden; padding: 96px 16px 40px; text-align: center; }
+.heading { font-size: clamp(47px, 7.4vw, 92px); font-weight: 800; line-height: 1.12; letter-spacing: -.05em; }
 /* The stack comes out from behind the yellow brush. */
 .goldBars {
-  position: absolute;
-  z-index: -2;
-  top: -.96em;
-  right: -.3em;
-  width: 1.75em;
-  max-width: none;
-  height: auto;
-  rotate: 6deg;
-  filter: brightness(1.18) saturate(1.15);
-  pointer-events: none;
-  user-select: none;
+  position: absolute; z-index: -2; top: -.8em; right: -.2em; width: 1.5em; max-width: none; height: auto;
+  rotate: 6deg; filter: brightness(1.18) saturate(1.15); pointer-events: none; user-select: none;
 }
+.last { white-space: nowrap; }
 .tagline { margin-top: 12px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
-.description { max-width: 460px; margin-top: 14px; color: var(--color-muted); font-size: 18px; line-height: 1.65; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.second { border: 1px solid #cfcfcf; background: #fff; color: #000; }
-.second:hover { border-color: #000; background: var(--color-sun-500); }
-.principles { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 14px; color: var(--color-muted); }
+.description { max-width: 520px; margin: 14px auto 0; color: var(--color-muted); font-size: 18px; line-height: 1.65; }
+.principles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 24px; font-size: 14px; color: var(--color-muted); }
 .principles > span { display: inline-flex; align-items: center; gap: 6px; }
 .principles svg { flex: none; color: #000; }
 
-/* Yellow box. The photo has the same width, so only the head comes out of the top; the lower corners cut the photo too. */
-.stage { position: relative; justify-self: end; width: min(100%, calc((var(--stage-h) - 64px) * .884)); margin-block: 32px; }
-.frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 32px 32px; }
-.frame::before { content: ""; position: absolute; z-index: -1; inset: 17% 0 0; border-radius: 32px; background: var(--color-sun-500); }
-.portrait { display: block; width: 94%; height: auto; margin-inline: auto; }
-
+@media (min-width: 861px) and (max-height: 760px) {
+  .hero { padding-block: 14px 18px; }
+  .grid { gap: 14px; --box-h: clamp(430px, calc(100svh - var(--header-h, 108px) - 176px), 580px); }
+  .panel { padding-block: 14px; }
+  .features { margin-top: 10px; gap: 5px; font-size: 17px; }
+  .brand img { width: 184px; }
+  .title { margin-top: 8px; font-size: 44px; }
+  .screens { max-width: 290px; justify-self: end; margin-top: 4px; }
+  .actions { margin-top: 14px; }
+  .open { min-height: 54px; }
+  .note { margin-top: 8px; }
+  .links a { padding-block: 10px; }
+  .icon { width: 56px; height: 56px; }
+}
+@media (max-width: 1100px) { .panel { padding-inline: 28px 16px; column-gap: 12px; } .features { font-size: 16px; } .actions { column-gap: 18px; } }
+/* Phones and small tablets: ByteFX, then the two links, then the photo. */
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; gap: 0; min-height: 0; }
-  .intro { padding-block: clamp(52px, 10vw, 84px) 8px; }
-  .heading { font-size: clamp(47px, 15vw, 96px); }
-  .goldBars { top: -.8em; right: -.2em; width: 1.5em; }
-  .tagline { font-size: 25px; }
-  .description { font-size: 17px; }
-  .stage { justify-self: center; width: min(100%, 460px); margin-block: 16px 40px; }
+  .hero { padding-block: 16px 32px; }
+  .grid { grid-template: "panel" auto "links" auto "stage" auto / minmax(0, 1fr); gap: 12px; }
+  .panel { grid-template: "brand" auto "title" auto "screens" auto "features" auto "actions" auto "note" auto / minmax(0, 1fr); min-height: 0; padding: 20px 18px; border-radius: 26px; }
+  .screens { max-width: 440px; justify-self: center; margin-top: 14px; }
+  .features { grid-template-columns: repeat(2, auto); justify-content: start; gap: 6px 14px; margin-top: 14px; font-size: 14px; }
+  .features li { gap: 7px; }
+  .features svg { width: 17px; }
+  .brand { gap: 6px 18px; }
+  .brand img { width: 176px; }
+  .title { margin-top: 12px; }
+  .actions { margin-top: 16px; }
+  .note { margin-top: 6px; }
+  .title { font-size: clamp(27px, 8.5vw, 60px); }
+  .links { gap: 12px; }
+  .links a { gap: 12px; padding: 14px; border-radius: 20px; }
+  .links strong { font-size: 19px; }
+  .icon { width: 46px; height: 46px; border-radius: 12px; }
+  .icon svg { width: 25px; height: 25px; }
+  .small { font-size: 14px; }
+  .more, .arrow { display: none; }
+  .stage { width: min(100%, 460px); height: auto; margin: 12px auto 0; }
+  .stage::before { top: 17%; }
+  .portrait { width: 94%; height: auto; }
+  .last { display: block; }
 }
-@media (max-width: 500px) {
-  .actions > a { width: 100%; }
+@media (max-width: 500px) { .open { width: 100%; padding-inline: 14px; font-size: 18px; } }
+@media (max-width: 380px) {
+  .panel { padding-inline: 14px; }
+  .features { column-gap: 8px; font-size: 13px; }
+  .links a { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
-/* Low screens: keep room above the heading for the gold bars. */
-@media (min-width: 861px) and (max-height: 820px) {
-  .intro { padding-block: 56px 8px; }
-  .tagline { margin-top: 6px; font-size: 24px; }
-  .description { margin-top: 8px; font-size: 17px; }
-  .actions { margin-top: 18px; }
-  .principles { margin-top: 14px; }
-  .stage { margin-block: 32px 20px; }
-}
-@media (min-width: 861px) and (max-width: 1000px) { .intro { padding-top: 68px; } }
+@media (min-width: 351px) and (max-width: 420px) { .features { column-gap: 8px; font-size: 13px; } }
+@media (max-width: 350px) { .features { grid-template-columns: 1fr; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .open svg, .arrow { transition: none; } }
