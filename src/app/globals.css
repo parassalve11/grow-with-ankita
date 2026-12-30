@@ -61,15 +61,6 @@
   .live-main .video { margin: 26px 0 12px; }
   .live-side { align-self: center; }
   .live-side p { margin: 12px 0 22px; }
-  .vip-form { display: grid; gap: 18px; padding: 32px; border-radius: 14px; background: #fff; }
-  .vip-form label { display: block; margin-bottom: 6px; font-weight: 600; }
-  .vip-form input { width: 100%; min-height: 54px; padding: 10px 18px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-size: 18px; font-weight: 500; }
-  .vip-form input::placeholder { color: #767676; font-weight: 400; }
-  .vip-form input[aria-invalid="true"] { border-color: var(--error); }
-  .vip-form p { font-size: 16px; }
-  .vip-form .text-link { justify-self: start; }
-  .vip-form .btn:disabled { opacity: .6; }
-  .vip-form .error { margin-top: 6px; color: var(--error); font-weight: 500; }
   .why ul { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 2px solid var(--ink); }
   .why li { padding: 34px 28px 34px 0; border-bottom: 1px solid var(--line); }
   .why li svg { width: 54px; margin-bottom: 18px; fill: none; stroke: #000; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
@@ -86,7 +77,7 @@
   .faq details p { padding: 0 40px 20px 0; }
   .btn .icon { width: 22px; height: 22px; margin-right: 10px; }
   .mobile-cta { display: none; }
-  .why p, .live p, .faq p, .vip-form p { color: var(--soft); }
+  .why p, .live p, .faq p { color: var(--soft); }
 
   .review-input { width: 100%; padding: 11px 15px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 400; }
   .mask-sides { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
@@ -102,7 +93,6 @@
     .candle-run { display: none; }
     .why li { padding: 26px 16px 26px 0; }
     .why h3 { font-size: 19px; }
-    .vip-form { padding: 22px; }
     .mobile-cta { display: block; position: fixed; z-index: 10; inset: auto 0 0; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
     .mobile-cta .btn { width: 100%; }
     .live-in { grid-template-columns: 1fr; gap: 36px; }

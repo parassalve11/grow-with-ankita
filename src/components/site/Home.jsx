@@ -1,8 +1,7 @@
 import { CandlestickChart, Eye, Globe, Target } from "lucide-react";
-import { LIVE_PLAYLIST, MISSION, START_VIDEOS, SUBSCRIBERS, TOPICS, WHY, faqs } from "@/data/site";
+import { LIVE_PLAYLIST, MISSION, SUBSCRIBERS, TOPICS, WHY, faqs } from "@/data/site";
 import { Mark } from "../Art";
 import Video from "../Video";
-import VipForm from "../VipForm";
 import ChapterTag from "./ChapterTag";
 import Marquee from "./Marquee";
 import PinnedRow from "./PinnedRow";
@@ -12,7 +11,6 @@ import { Reveal, SectionHeading } from "./Reveal";
 import Thumb from "./Thumb";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
-const watch = (id) => `https://www.youtube.com/watch?v=${id}`;
 const card = "flex shrink-0 flex-col rounded-2xl border border-line bg-white p-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-black";
 
 function Section({ id, children, wide }) {
@@ -153,33 +151,6 @@ export function Topics() {
         ))}
       </div>
     </Section>
-  );
-}
-
-export function Vip({ settings: s }) {
-  const steps = [
-    ["Open your account", "Use Ankita’s ByteFX link.", watch(START_VIDEOS.open.id), "Watch how"],
-    ["Add funds by UPI", `VIP needs ${s.minDeposit} or more. Only use money you can afford to lose.`, watch(START_VIDEOS.deposit.id), "Watch how"],
-    ["Send your MT5 ID", "After Ankita approves it, your group link appears here."],
-  ];
-  return (
-    <section id="vip" className="scroll-mt-20 px-4 py-16 sm:py-18">
-      <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border-2 border-black md:grid-cols-2">
-        <div className="bg-sun-500 p-7 sm:p-11">
-          <h2>Join the <span className="slab">VIP group</span></h2>
-          <ol className="mt-8 space-y-6">
-            {steps.map(([title, text, href, label], i) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-black text-lg font-extrabold text-sun-500">{i + 1}</span>
-                <div><h3>{title}</h3><p className="text-base">{text}</p>{href && <a href={href} {...ext} aria-label={`${label}: ${title}`} className="text-base font-semibold underline underline-offset-4">{label}</a>}</div>
-              </li>
-            ))}
-          </ol>
-          <a href={s.bytefx} {...ext} className="btn mt-8">Open ByteFX account</a>
-        </div>
-        <div className="grid content-center bg-white"><VipForm chatLink={s.telegramChat} minDeposit={s.minDeposit} /></div>
-      </div>
-    </section>
   );
 }
 

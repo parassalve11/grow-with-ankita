@@ -43,7 +43,7 @@ export const faqs = (minDeposit) => [
   { q: "How do I get the course?", a: "The starting chapter is free. Open a chapter, tap the button and message Ankita on Telegram. She will reply with the details." },
   { q: "Which language is used?", a: "Ankita teaches mostly in Marathi, with common English trading terms." },
   { q: "Can I deposit through UPI?", a: "Yes. Watch the UPI deposit video on this page and follow it step by step." },
-  { q: "How do I join the VIP group?", a: "Open a ByteFX account from this page, deposit " + minDeposit + " or more, then send your MT5 ID. After Ankita approves it, the group link appears on this page." },
+  { q: "How do I join the VIP group?", a: "Open a ByteFX account from this page, deposit " + minDeposit + " or more, then send your MT5 ID to Ankita on Telegram. You get the group link there after Ankita approves it." },
   { q: "Is profit guaranteed?", a: "No. Nobody can guarantee profit in trading. Start small and only use money you can afford to lose." },
 ];
 
@@ -83,7 +83,6 @@ export const NAV = [
   { label: "Market news", href: "/#news" },
   { label: "Community", href: "/#community" },
   { label: "Reviews", href: "/#students" },
-  { label: "VIP group", href: "/#vip" },
   { label: "Questions", href: "/#faq" },
 ];
 

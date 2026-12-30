@@ -13,7 +13,7 @@ export default async function VipRequests() {
     <>
       <h1>VIP requests</h1>
       <p className="help">Find the MT5 ID in your ByteFX partner panel. Approve it only if it is under your link and has {minDeposit} or more. For safety, make a Telegram invite link limited to one person for each approval.</p>
-      {!rows.length && <p className="empty">No requests yet. They appear here when someone sends their MT5 ID from the website.</p>}
+      {!rows.length && <p className="empty">No requests. The VIP form is not on the website now, so students send their MT5 ID to you on Telegram.</p>}
       {rows.map((r) => (
         <article className="row" key={`${r.id}-${r.status}-${r.created_at}`}>
           <div className="row-info">
